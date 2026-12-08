@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAP MM - Purchase Order Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>SAP MM - Purchase Order Management</h1>
+        <p>Materials Management Application</p>
+    </header>
+
+    <div class="container">
+
+        <h2>Purchase Order Details</h2>
+
+        <div class="form-section">
+
+            <div>
+                <label>Purchase Order Number</label>
+                <input type="text" id="poNumber" value="4500001001" readonly>
+            </div>
+
+            <div>
+                <label>Vendor Name</label>
+                <input type="text" id="vendor" value="ABC Suppliers">
+            </div>
+
+            <div>
+                <label>Purchase Organization</label>
+                <input type="text" value="1000">
+            </div>
+
+            <div>
+                <label>Plant</label>
+                <input type="text" value="HYD100">
+            </div>
+
+        </div>
+
+        <h2>Material Details</h2>
+
+        <div class="form-section">
+
+            <div>
+                <label>Material ID</label>
+                <select id="materialId">
+                    <option value="">Select Material</option>
+                    <option value="MAT001">MAT001</option>
+                    <option value="MAT002">MAT002</option>
+                    <option value="MAT003">MAT003</option>
+                    <option value="MAT004">MAT004</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Material Name</label>
+                <input type="text" id="materialName" readonly>
+            </div>
+
+            <div>
+                <label>Quantity</label>
+                <input type="number" id="quantity" placeholder="Enter Quantity">
+            </div>
+
+            <div>
+                <label>Unit Price</label>
+                <input type="number" id="price" placeholder="Enter Price">
+            </div>
+
+        </div>
+
+        <button onclick="addMaterial()">Add Material</button>
+
+        <h2>Purchase Order Items</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Material ID</th>
+                    <th>Material Name</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Total Amount</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="materialTable">
+            </tbody>
+        </table>
+
+        <div class="summary">
+            <h3>Purchase Order Summary</h3>
+
+            <p>Total Items: <span id="totalItems">0</span></p>
+
+            <p>Total Quantity: <span id="totalQuantity">0</span></p>
+
+            <p>Total Amount: ₹<span id="totalAmount">0</span></p>
+
+        </div>
+
+        <div class="buttons">
+            <button onclick="submitPO()">Submit Purchase Order</button>
+            <button class="reset" onclick="resetPO()">Reset</button>
+        </div>
+
+        <h3 id="message"></h3>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
